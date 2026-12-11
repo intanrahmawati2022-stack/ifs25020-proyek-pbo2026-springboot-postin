@@ -1,0 +1,170 @@
+/* PostIn - gaya tampilan */
+:root {
+  --ck-bg: #f3f6fa;
+  --ck-ink: #16202c;
+  --ck-muted: #5b6776;
+  --ck-primary: #0a66c2;
+  --ck-primary-dark: #084e96;
+  --ck-primary-soft: #e3eef9;
+  --ck-ok: #17734a;
+  --ck-ok-soft: #e4f4ec;
+  --ck-warn: #9a4a05;
+  --ck-warn-soft: #fdf1e1;
+  --ck-danger: #a12626;
+  --ck-danger-soft: #fde8e7;
+  --ck-card: #ffffff;
+  --ck-line: #d6dee8;
+  --ck-radius: 12px;
+}
+
+body {
+  background: var(--ck-bg);
+  color: var(--ck-ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+}
+
+.ck-page { max-width: 1180px; margin: 0 auto; padding: 0 16px 48px; box-sizing: border-box; }
+
+/* ---------- hero ---------- */
+.ck-hero {
+  margin: 16px 0 20px;
+  padding: 26px 28px 22px;
+  border-radius: 16px;
+  color: #fff;
+  background: linear-gradient(135deg, #0a66c2 0%, #084e96 100%);
+}
+.ck-hero h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -.5px; }
+.ck-hero p { margin: 6px 0 14px; max-width: 580px; opacity: .93; font-size: 1.05rem; }
+.ck-badge-mode {
+  display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: .85rem; font-weight: 600;
+  background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .4);
+}
+
+/* ---------- layout ---------- */
+.ck-grid { display: grid; grid-template-columns: 380px 1fr; gap: 20px; align-items: start; }
+@media (max-width: 900px) { .ck-grid { grid-template-columns: 1fr; } }
+
+.ck-card {
+  background: var(--ck-card); border: 1px solid var(--ck-line); border-radius: var(--ck-radius);
+  padding: 20px; box-sizing: border-box;
+}
+.ck-card h2 { margin: 0 0 4px; font-size: 1.25rem; }
+.ck-sub { margin: 0 0 14px; color: var(--ck-muted); font-size: .92rem; }
+.ck-side > * + * { margin-top: 20px; }
+.ck-form > * + * { margin-top: 10px; }
+.ck-form vaadin-text-area, .ck-form vaadin-select { width: 100%; }
+.ck-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ck-row vaadin-select { min-width: 0; }
+
+/* ---------- chip preset ---------- */
+.ck-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ck-chip {
+  border: 1px solid var(--ck-line); background: #fff; color: var(--ck-ink); cursor: pointer;
+  padding: 6px 12px; border-radius: 999px; font-size: .88rem; transition: background .12s;
+}
+.ck-chip:hover { background: var(--ck-primary-soft); }
+.ck-chip:focus-visible { outline: 3px solid #7bb3ea; outline-offset: 2px; }
+
+/* ---------- daftar cerita ---------- */
+.ck-list > * + * { margin-top: 10px; }
+.ck-trip {
+  border: 2px solid transparent; background: #f8fafc; border-radius: 10px; padding: 12px 14px; cursor: pointer;
+  transition: border-color .12s;
+}
+.ck-trip:hover { border-color: var(--ck-primary-soft); }
+.ck-trip.ck-active { border-color: var(--ck-primary); background: var(--ck-primary-soft); }
+.ck-trip-title { font-weight: 700; overflow-wrap: anywhere; }
+.ck-trip-meta { color: var(--ck-muted); font-size: .85rem; margin-top: 2px; }
+
+/* ---------- detail ---------- */
+.ck-detail-head { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-start; }
+.ck-detail-head h2 { font-size: 1.5rem; }
+.ck-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ck-story {
+  margin: 4px 0 18px; padding: 10px 14px; border-left: 4px solid var(--ck-primary-soft);
+  color: var(--ck-muted); font-size: .95rem; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+
+/* ---------- kartu caption ---------- */
+.ck-caption { border: 1px solid var(--ck-line); border-radius: var(--ck-radius); padding: 14px; margin-bottom: 16px; background: #fbfcfe; }
+.ck-caption.ck-fav { border-color: var(--ck-primary); box-shadow: 0 0 0 1px var(--ck-primary); }
+.ck-caption-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+.ck-caption-label { font-weight: 800; font-size: 1.05rem; }
+.ck-caption-meta { margin-left: 10px; font-size: .82rem; color: var(--ck-muted); }
+.ck-skor { font-weight: 800; font-size: .85rem; padding: 3px 11px; border-radius: 99px; white-space: nowrap; }
+.ck-skor-baik { background: var(--ck-ok-soft); color: var(--ck-ok); }
+.ck-skor-sedang { background: var(--ck-warn-soft); color: var(--ck-warn); }
+.ck-skor-rendah { background: var(--ck-danger-soft); color: var(--ck-danger); }
+
+/* pratinjau postingan LinkedIn */
+.ck-post { background: #fff; border: 1px solid var(--ck-line); border-radius: 10px; padding: 14px 16px; }
+.ck-post-head { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+.ck-avatar {
+  width: 44px; height: 44px; border-radius: 50%; background: var(--ck-primary-soft); color: var(--ck-primary-dark);
+  display: grid; place-items: center; font-weight: 800; font-size: .9rem; flex: none;
+}
+.ck-post-name { font-weight: 700; line-height: 1.2; }
+.ck-post-sub { color: var(--ck-muted); font-size: .8rem; }
+.ck-post-body { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; max-width: 70ch; }
+.ck-fold { color: var(--ck-primary); font-weight: 600; margin-left: 4px; white-space: nowrap; }
+.ck-rest { color: var(--ck-muted); }
+.ck-tags { margin-top: 10px; color: var(--ck-primary); font-weight: 600; overflow-wrap: anywhere; }
+.ck-fold-info {
+  display: inline-block; margin-top: 8px; padding: 3px 10px; font-size: .8rem;
+  color: var(--ck-primary-dark); background: var(--ck-primary-soft); border-radius: 6px;
+}
+
+/* hasil pemeriksaan */
+.ck-notes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.ck-note { font-size: .82rem; padding: 3px 10px; border-radius: 8px; }
+.ck-note-ok { background: var(--ck-ok-soft); color: var(--ck-ok); font-weight: 600; }
+.ck-note-warn { background: var(--ck-warn-soft); color: var(--ck-warn); }
+
+.ck-caption-actions { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+
+.ck-empty { text-align: center; padding: 36px 12px; color: var(--ck-muted); }
+.ck-empty .ck-emoji { font-size: 3rem; }
+.ck-empty h3 { color: var(--ck-ink); margin: 8px 0 4px; }
+
+.ck-loading { text-align: center; padding: 30px 10px; font-weight: 700; color: var(--ck-primary); }
+.ck-spin { display: inline-block; animation: ck-spin 1.1s linear infinite; font-size: 1.6rem; }
+
+@keyframes ck-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .ck-chip, .ck-trip, .ck-spin { animation: none !important; transition: none !important; }
+}
+
+/* ---------- PostIn: halaman login / register ---------- */
+.ck-auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; }
+.ck-auth-card { width: 100%; max-width: 400px; background: var(--ck-card); border: 1px solid var(--ck-line); border-radius: 16px; padding: 28px; box-sizing: border-box; }
+.ck-auth-card h1 { margin: 0 0 6px; color: var(--ck-primary); }
+.ck-auth-card > * + * { margin-top: 12px; }
+
+/* ---------- kerangka setelah login ---------- */
+.ck-nav { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; padding: 10px 20px; background: #fff; border-bottom: 1px solid var(--ck-line); }
+.ck-brand { font-weight: 800; color: var(--ck-primary); font-size: 1.2rem; }
+.ck-nav-links { display: flex; gap: 16px; flex: 1; flex-wrap: wrap; }
+.ck-nav-links a { text-decoration: none; color: var(--ck-ink); font-weight: 600; }
+.ck-nav-links a[highlight] { color: var(--ck-primary); }
+.ck-nav-user { display: flex; align-items: center; gap: 10px; }
+.ck-nav-foto { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+
+/* ---------- dashboard ---------- */
+.ck-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.ck-stat { background: var(--ck-card); border: 1px solid var(--ck-line); border-radius: var(--ck-radius); padding: 14px 16px; display: flex; flex-direction: column; }
+.ck-stat-value { font-size: 1.8rem; font-weight: 800; color: var(--ck-primary); }
+.ck-stat-label { color: var(--ck-muted); font-size: .88rem; }
+.ck-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 16px; }
+.ck-toolbar vaadin-text-field { flex: 1; min-width: 200px; }
+.ck-card + .ck-card { margin-top: 20px; }
+.ck-narrow { max-width: 560px; }
+.ck-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* ---------- gambar & zoom ---------- */
+.ck-thumb { width: 48px; height: 48px; object-fit: cover; border-radius: 8px; cursor: zoom-in; border: 1px solid var(--ck-line); }
+.ck-thumb-besar { max-width: 180px; max-height: 140px; object-fit: cover; border-radius: 10px; border: 1px solid var(--ck-line); }
+.ck-upload-area { display: flex; align-items: center; gap: 12px; }
+.ck-zoom-wrap { max-width: min(80vw, 720px); max-height: 70vh; overflow: auto; text-align: center; }
+.ck-zoom-img { max-width: 100%; transition: transform .2s ease; transform-origin: center; cursor: zoom-in; }
+.ck-preview > * + * { margin-top: 12px; }

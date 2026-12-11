@@ -1,0 +1,44 @@
+HELP.md
+
+### Environment ###
+.env
+!.env.example
+
+### Maven ###
+target/
+
+### Vaadin / Frontend ###
+node_modules/
+node/
+pnpm-lock.yaml
+.pnpm-store/
+src/main/frontend/generated/
+src/main/frontend/index.html
+vite.generated.ts
+webpack.generated.js
+types.d.ts
+package-lock.json
+yarn.lock
+bun.lockb
+.vaadin/
+
+### Database / H2 ###
+*.mv.db
+*.trace.db
+
+### Logs & temp ###
+*.log
+*.tmp
+.cache/
+
+### OS ###
+.DS_Store
+Thumbs.db
+
+### IDE ###
+.idea/
+*.iml
+.vscode/
+
+### Unggahan (sementara di server) ###
+uploads/

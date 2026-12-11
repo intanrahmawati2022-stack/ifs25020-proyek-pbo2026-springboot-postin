@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: ifs25020-proyek-pbo2026-springboot-postin
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_DATABASE:proyek_pbo2026_postin}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:}
+    driver-class-name: org.postgresql.Driver
+  sql:
+    init:
+      mode: never
+
+server:
+  port: ${APP_PORT:${PORT:8080}}
+  compression:
+    enabled: true
+    min-response-size: 1024
+    mime-types: text/html,text/css,text/javascript,application/javascript,application/json,image/svg+xml
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        name: POSTINSESSION
+        http-only: true
+
+vaadin:
+  launch-browser: false
+
+postin:
+  # Folder unggahan (gambar cerita dan foto profil), dilayani lewat /uploads/**
+  upload-dir: ${UPLOAD_DIR:uploads}
+  # Akun admin awal. Kalau ROOT_PASSWORD kosong, admin tidak dibuat.
+  root:
+    username: ${ROOT_USERNAME:admin}
+    name: ${ROOT_NAME:Administrator}
+    password: ${ROOT_PASSWORD:}
+  # API yang kompatibel dengan OpenAI ("chat completions").
+  openai:
+    endpoint: ${OPENAI_ENDPOINT:}
+    key: ${OPENAI_KEY:}
+    model: ${OPENAI_MODEL:}
+    timeout-seconds: ${OPENAI_TIMEOUT_SECONDS:60}
