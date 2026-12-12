@@ -1,4 +1,4 @@
-package org.delcom.ifs25020springbootpostin.framework.web;
+package org.delcom.ifs25020springbootpostin.config;
 
 import java.io.IOException;
 import java.nio.file.Files;

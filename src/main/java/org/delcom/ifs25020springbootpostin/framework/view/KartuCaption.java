@@ -48,11 +48,27 @@ final class KartuCaption {
         isi.addClassName("ck-post-body");
         isi.add(new Span(c.bagianTerlihat()));
         if (c.isTerpotong()) {
-            Span lihat = new Span("…lihat selengkapnya");
+            Span lihat = new Span("\u2026lihat selengkapnya");
             lihat.addClassName("ck-fold");
+            lihat.getStyle().set("cursor", "pointer");
             Span sisa = new Span(c.bagianTersembunyi());
             sisa.addClassName("ck-rest");
-            isi.add(lihat, sisa);
+            sisa.getStyle().set("display", "none");
+            Span kurang = new Span(" lihat lebih sedikit");
+            kurang.addClassName("ck-fold");
+            kurang.getStyle().set("cursor", "pointer");
+            kurang.getStyle().set("display", "none");
+            lihat.addClickListener(e -> {
+                lihat.getStyle().set("display", "none");
+                sisa.getStyle().remove("display");
+                kurang.getStyle().remove("display");
+            });
+            kurang.addClickListener(e -> {
+                kurang.getStyle().set("display", "none");
+                sisa.getStyle().set("display", "none");
+                lihat.getStyle().remove("display");
+            });
+            isi.add(lihat, sisa, kurang);
         }
         Div post = new Div(kepalaPost, isi);
         if (!c.getHashtag().isBlank()) {

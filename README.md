@@ -20,22 +20,22 @@ beberapa versi caption LinkedIn lengkap dengan hashtag, skor kualitas, dan prati
 | `/login`, `/register` | Anonim (yang sudah login dialihkan ke `/`) |
 | `/`, `/profile` | USER dan ADMIN (belum login → `/login`) |
 | `/users`, `/user-posts` | ADMIN (USER biasa → `/`) |
-| `/uploads/**` | Publik (gambar) |
+| `/uploads/**`, `/icons/**` | Publik statis (gambar unggahan, ikon) |
 
 ## Menjalankan lokal
 1. Buat database: `CREATE DATABASE proyek_pbo2026_postin;` (tabel dibuat otomatis oleh `SchemaInitializer`).
 2. Salin `.env.example` → `.env`, isi `DB_*`, `ROOT_*`, dan `OPENAI_*`.
 3. `./mvnw spring-boot:run` (Windows: `.\mvnw.cmd spring-boot:run`), buka http://localhost:8080
-4. Tes + cakupan 100%: `./mvnw clean verify` (produksi/Jenkins: `./mvnw -B clean verify -Pproduction`).
+4. Tes + cakupan JaCoCo 100% (hanya `framework/view` dan `framework/auth` yang dikecualikan): `./mvnw clean verify` (produksi/Jenkins: `./mvnw -B clean verify -Pproduction`).
 
 ## Arsitektur (Dependency Rule: domain ← usecase ← adapter/framework)
 ```
 src/main/java/org/delcom/ifs25020springbootpostin/
-├── App.java  DotEnv.java  config/AppConfig.java   (composition root)
+├── App.java  DotEnv.java  config/ (AppConfig = composition root, UploadsWebConfig = /uploads/**)
 ├── domain/    entity, exception, repository (IRepository<T,ID>), service (port: AI, hasher, storage)
 ├── usecase/   Auth, Cerita, Caption, GenerateCaption, Dashboard, Seed
 ├── adapter/   ai (OpenAI HTTP + InMemory), repository (JDBC + InMemory), storage, presenter
-└── framework/ auth (AuthSession, AuthGuard, PasswordHasher), web (/uploads/**), view (Vaadin)
+└── framework/ auth (AuthSession, AuthGuard, PasswordHasher), view (Vaadin)
 ```
 
 ## Pengaturan AI

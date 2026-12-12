@@ -110,12 +110,10 @@
                 <artifactId>jacoco-maven-plugin</artifactId>
                 <version>${jacoco.version}</version>
                 <configuration>
-                    <!-- Layer tampilan, sesi/auth, dan pemasangan web tidak dihitung (diuji lewat Karibu). -->
+                    <!-- Sesuai deskripsi proyek: hanya framework/view dan framework/auth yang dikecualikan dari JaCoCo. -->
                     <excludes>
                         <exclude>org/delcom/ifs25020springbootpostin/framework/view/**</exclude>
                         <exclude>org/delcom/ifs25020springbootpostin/framework/auth/**</exclude>
-                        <exclude>org/delcom/ifs25020springbootpostin/framework/web/**</exclude>
-                        <exclude>org/delcom/ifs25020springbootpostin/App.class</exclude>
                     </excludes>
                 </configuration>
                 <executions>
